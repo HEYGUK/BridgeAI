@@ -14,7 +14,7 @@ if "GEMINI_API_KEY" in st.secrets:
 else:
     API_KEY = st.sidebar.text_input("请输入 Gemini API Key", type="password", help="为了安全，建议在后台 Secrets 中配置")
 
-MODEL_NAME = "gemini-2.0-flash" # 使用最新的稳定版模型
+MODEL_NAME = "gemini-1.5-flash"
 
 # 3. 核心处理逻辑
 def call_bridge_engine(text, img_b64=None, mode="学术"):
@@ -58,7 +58,7 @@ with col_left:
     source_text = st.text_area("✍️ 在此输入需要处理的文字：", height=250, placeholder="粘贴论文段落、作业要求或想翻译的话...")
     uploaded_file = st.file_uploader("📸 上传图片/截图 (可选)：", type=['jpg', 'jpeg', 'png'])
 
-if st.button("🚀 开始 Bridge"):
+if st.button("🚀 开始 "):
     if not API_KEY:
         st.error("请在侧边栏输入 API Key 以启动 AI。")
     else:
@@ -67,9 +67,9 @@ if st.button("🚀 开始 Bridge"):
             if uploaded_file:
                 # 自动压缩图片逻辑，减少上传带宽压力
                 img = Image.open(uploaded_file).convert("RGB")
-                img.thumbnail((1200, 1200)) # 限制尺寸
+                img.thumbnail((1200, 1200)) 
                 buf = io.BytesIO()
-                img.save(buf, format="JPEG", quality=85) # 压缩质量
+                img.save(buf, format="JPEG", quality=85) 
                 img_b64 = base64.b64encode(buf.getvalue()).decode()
             
             answer = call_bridge_engine(source_text, img_b64, mode)
